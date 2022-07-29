@@ -5,11 +5,11 @@ import java.util.Comparator;
 import java.util.Iterator;
 import java.util.Random;
 
+import org.junit.Test;
 import org.junit.Assert;
-import org.junit.jupiter.api.Test;
 
 
-class MyBinarySearchTreeTest
+public class MyBinarySearchTreeTest
 {
    
    MyBinarySearchTree<Integer> tester = new MyBinarySearchTree<Integer>(true);
@@ -59,7 +59,7 @@ class MyBinarySearchTreeTest
    
    
    @Test
-   void testGet()
+   public void testGet()
    {
       for(int br = 0; br < 20; br++) {
          System.out.println("Value: " + values.get(br) + "\tValue found in BST: " + tester.get(br));
@@ -68,7 +68,7 @@ class MyBinarySearchTreeTest
    }
    
    @Test
-   void testIterator() {
+   public void testIterator() {
       Iterator<Integer> br = tester.iterator();
       int br0 = 0;
       while(br.hasNext()) {
