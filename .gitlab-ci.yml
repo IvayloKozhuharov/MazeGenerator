@@ -22,7 +22,7 @@ stages:          # List of stages for jobs, and their order of execution
 java:
   stage: test
   script:
-    - mvn verify
+    - mvn install
   artifacts:
     when: always
     reports:
