@@ -19,11 +19,13 @@
 stages:          # List of stages for jobs, and their order of execution
   - test
 
-junit-test-job:
+java:
   stage: test
+  script:
+    - java -jar junit-platform-console-standalone-1.7.2.jar --class-path target  --scan-class-path
   artifacts:
-    paths:
-      - "src/test/java/net/ivolution/graph/MyBinarySearchTreeTest.java"
+    when: always
     reports:
       junit:
-        - "src/test/java/net/ivolution/graph/MyBinarySearchTreeTest.java"
+        - target/surefire-reports/TEST-*.xml
+        - target/failsafe-reports/TEST-*.xml
