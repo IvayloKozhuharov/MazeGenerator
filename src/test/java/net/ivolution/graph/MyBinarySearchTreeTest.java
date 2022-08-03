@@ -15,15 +15,15 @@ public class MyBinarySearchTreeTest
    MyBinarySearchTree<Integer> tester = new MyBinarySearchTree<Integer>(true);
    Random RNGesus = new Random();
    ArrayList<Integer> values = new ArrayList<Integer>();
-   class IntegerComp implements Comparator<Integer> {
-
+   Comparator<Integer> IntegerComp = new Comparator<Integer>() {
+      
       @Override
       public int compare(Integer o1, Integer o2)
       {
          return o1.compareTo(o2);
       }
          
-   }
+   };
    
    public MyBinarySearchTreeTest()
    {
@@ -37,25 +37,10 @@ public class MyBinarySearchTreeTest
             br--;
          }
       }
-      values.sort(new IntegerComp());
+      values.sort(IntegerComp);
       System.out.println(tester + "\n");
       System.out.println(tester.toStringPreOrder() + "\n");
   }
-   
-//   @BeforeClass
-//   void prep() {
-//      for(int br = 0; br < 20; br++) {
-//         values.get(br) = RNGesus.nextInt(100);
-//         tester.add(values.get(br));
-//      }
-//   }
-   
-//   @Test
-//   void testGetRandom()
-//   {
-//      
-//      fail("Not yet implemented");
-//   }
    
    
    @Test

@@ -19,9 +19,16 @@ public class MyArrayList<E extends Comparable<E>> {
       comparisons = 0;
    }
    
+   public MyArrayList(int capacity) {
+      this.capacity = capacity;
+      list = (E[]) new Comparable[capacity];
+      size = 0;
+      comparisons = 0;
+   }
+   
    public void insert(E item, int index) {
       if(index > size || index < 0) {
-         return;
+         throw new IndexOutOfBoundsException(index);
       }
       if(size >= capacity) {
          resize();
@@ -38,7 +45,7 @@ public class MyArrayList<E extends Comparable<E>> {
    
    public E remove(int index) {
       if(index >= size || index < 0) {
-         return null;
+         throw new IndexOutOfBoundsException(index);
       }
       E removed = list[index];
       for(int br = index; br < size-1; br++) {
@@ -49,19 +56,13 @@ public class MyArrayList<E extends Comparable<E>> {
    }
    
    public boolean contains(E item) {
-      if(item == null) {
-         return false;
-      }
-      for(int br = 0; br < size; br++) {
-         comparisons++;
-         if(0 == item.compareTo(list[br])) {
-            return true;
-         }
-      }
-      return false;
+      return (indexOf(item) != -1);
    }
    
    public int indexOf(E item) {
+      if(item == null) {
+         throw new NullPointerException("The item given was a NULL!");
+      }
       for(int br = 0; br < size; br++) {
       comparisons++;
          if(0 == item.compareTo(list[br])) {
@@ -73,7 +74,7 @@ public class MyArrayList<E extends Comparable<E>> {
    
    public E replace(E item, int index) {
       if(index >= size || index < 0) {
-        return null;
+         throw new IndexOutOfBoundsException(index);
       }
       E temp = list[index];
       list[index] = item;
@@ -81,27 +82,22 @@ public class MyArrayList<E extends Comparable<E>> {
    }
    
    public void swap(int index1, int index2) {
-      if(index1 >= size || index1 < 0) {
-        return;
-      }
-      if(index2 >= size || index2 < 0) {
-        return;
-      }
-     replace(replace(get(index1), index2), index1);
+      replace(replace(get(index1), index2), index1);
    }
    
    public E get(int index) {
       if(index >= size || index < 0) {
-         return null;
+         throw new IndexOutOfBoundsException(index);
       }
       return list[index];
    }
    
-   public void set(int index, E item) {
+   public E set(int index, E item) {
       if(index >= size || index < 0) {
-         return;
+         throw new IndexOutOfBoundsException(index);
       }
       list[index] = item;
+      return item;
    }
    
    public int size() {
@@ -109,10 +105,7 @@ public class MyArrayList<E extends Comparable<E>> {
    }
    
    public boolean isEmpty() {
-      if(size == 0) {
-         return true;
-      }
-      return false;
+      return (size == 0);
    }
    
    public String toString() {
@@ -140,6 +133,10 @@ public class MyArrayList<E extends Comparable<E>> {
    
    public long comparisons() {
       return comparisons;
+   }
+   
+   int checkCapacity() {
+      return capacity;
    }
    
    // SORTING ALGORITHM
