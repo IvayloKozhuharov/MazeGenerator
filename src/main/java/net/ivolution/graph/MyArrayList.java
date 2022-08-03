@@ -2,8 +2,7 @@ package net.ivolution.graph;
 
 // Author: Ivaylo Kozhuharov
 
-import java.util.Arrays;
-import java.util.Comparator;
+
 
 public class MyArrayList<E extends Comparable<E>> {
    
@@ -28,7 +27,7 @@ public class MyArrayList<E extends Comparable<E>> {
    
    public void insert(E item, int index) {
       if(index > size || index < 0) {
-         throw new IndexOutOfBoundsException(index);
+         throw new IndexOutOfBoundsException(index + "");
       }
       if(size >= capacity) {
          resize();
@@ -45,7 +44,7 @@ public class MyArrayList<E extends Comparable<E>> {
    
    public E remove(int index) {
       if(index >= size || index < 0) {
-         throw new IndexOutOfBoundsException(index);
+         throw new IndexOutOfBoundsException(index + "");
       }
       E removed = list[index];
       for(int br = index; br < size-1; br++) {
@@ -74,7 +73,7 @@ public class MyArrayList<E extends Comparable<E>> {
    
    public E replace(E item, int index) {
       if(index >= size || index < 0) {
-         throw new IndexOutOfBoundsException(index);
+         throw new IndexOutOfBoundsException(index + "");
       }
       E temp = list[index];
       list[index] = item;
@@ -87,14 +86,14 @@ public class MyArrayList<E extends Comparable<E>> {
    
    public E get(int index) {
       if(index >= size || index < 0) {
-         throw new IndexOutOfBoundsException(index);
+         throw new IndexOutOfBoundsException(index + "");
       }
       return list[index];
    }
    
    public E set(int index, E item) {
       if(index >= size || index < 0) {
-         throw new IndexOutOfBoundsException(index);
+         throw new IndexOutOfBoundsException(index + "");
       }
       list[index] = item;
       return item;
