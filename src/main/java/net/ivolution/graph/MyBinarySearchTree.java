@@ -377,7 +377,7 @@ public class MyBinarySearchTree<E extends Comparable<E>> implements Iterable<E> 
    }
    
    //Node helper class that stores the actual data, the references to the two children of this item, and its height
-   class Node {
+   private class Node {
       
       public E item;
       public Node left;
