@@ -7,8 +7,8 @@ import java.util.Stack;
 
 public class MyBinarySearchTree<E extends Comparable<E>> implements Iterable<E> {
    
-   private Node root;
-   private int size;
+   protected TreeNode root;
+   protected int size;
    public long comparisons;
    public Integer rotations;
    private boolean balancing;
@@ -37,9 +37,9 @@ public class MyBinarySearchTree<E extends Comparable<E>> implements Iterable<E> 
       }
    }
    
-   private Node add(E item, Node subtree) {
+   private TreeNode add(E item, TreeNode subtree) {
       if(subtree == null) {
-         subtree = new Node(item);
+         subtree = new TreeNode(item);
          size++;
          return subtree;
       }
@@ -69,12 +69,12 @@ public class MyBinarySearchTree<E extends Comparable<E>> implements Iterable<E> 
       }
    }
    
-   private Node remove(E item, Node subtree) {
+   private TreeNode remove(E item, TreeNode subtree) {
       if(subtree == null) {
          return subtree;
       }
       
-//      System.out.println("Looking at Node: " + subtree);
+//      System.out.println("Looking at TreeNode: " + subtree);
       
       int comp = item.compareTo((E) subtree.item);
 //      comparisons++;
@@ -110,8 +110,8 @@ public class MyBinarySearchTree<E extends Comparable<E>> implements Iterable<E> 
    }
    
    //This is a helper method that does the swapping between the item to be removed and the smallest member of the right subtree
-   private Node remove2(E item, Node subtree, Node target) {
-//      System.out.println("Looking at Node: " + subtree);
+   private TreeNode remove2(E item, TreeNode subtree, TreeNode target) {
+//      System.out.println("Looking at TreeNode: " + subtree);
       if(subtree.left == null) {
          E temp = (E) target.item;
          target.item = subtree.item;
@@ -133,7 +133,7 @@ public class MyBinarySearchTree<E extends Comparable<E>> implements Iterable<E> 
       return null;
    }
    
-   private E find(E item, Node subtree) {
+   private E find(E item, TreeNode subtree) {
       if(subtree == null) {
          comparisons++;
          return null;
@@ -172,7 +172,7 @@ public class MyBinarySearchTree<E extends Comparable<E>> implements Iterable<E> 
       return false;
    }
    
-   private void updateHeight(Node subtree)
+   protected void updateHeight(TreeNode subtree)
    {
       
       if(subtree.left == null && subtree.right == null) {
@@ -199,12 +199,12 @@ public class MyBinarySearchTree<E extends Comparable<E>> implements Iterable<E> 
       
    }
    
-   private Node rotateRight(Node node) {
+   private TreeNode rotateRight(TreeNode node) {
       if(node == null || node.left == null) {
          return node;
       }
       rotations++;
-      Node temp = node.left;
+      TreeNode temp = node.left;
       
       //item swap of the two nodes being rotated
       E tempVal = (E) node.item;
@@ -230,13 +230,13 @@ public class MyBinarySearchTree<E extends Comparable<E>> implements Iterable<E> 
       return node;
    }
    
-   private Node rotateLeft(Node node) {
+   private TreeNode rotateLeft(TreeNode node) {
       if(node == null || node.right == null) {
          return node;
       }
       
       rotations++;
-      Node temp = node.right;
+      TreeNode temp = node.right;
       E tempVal = (E) node.item;
       node.item = temp.item;
       temp.item = tempVal;
@@ -252,7 +252,7 @@ public class MyBinarySearchTree<E extends Comparable<E>> implements Iterable<E> 
       
    }
    
-   private Node rebalance(Node node) {
+   protected TreeNode rebalance(TreeNode node) {
       if(!balancing) {
          return node;
       }
@@ -296,7 +296,7 @@ public class MyBinarySearchTree<E extends Comparable<E>> implements Iterable<E> 
       return get(target, root);
    }
    
-   private E get(int target, Node subtree) {
+   private E get(int target, TreeNode subtree) {
       //NULL CHILD CASES
       if(subtree.left == null && subtree.right == null) {
          return subtree.item;
@@ -339,7 +339,7 @@ public class MyBinarySearchTree<E extends Comparable<E>> implements Iterable<E> 
       return outputS;
    }
    
-   private void toStrHelper(StringBuilder output, Node ptr) {
+   private void toStrHelper(StringBuilder output, TreeNode ptr) {
       if(ptr == null) {
          return;
       }
@@ -360,7 +360,7 @@ public class MyBinarySearchTree<E extends Comparable<E>> implements Iterable<E> 
       return outputS;
    }
    
-   private void toStrHelperPO(StringBuilder output, Node ptr) {
+   private void toStrHelperPO(StringBuilder output, TreeNode ptr) {
       if(ptr == null) {
          return;
       }
@@ -377,15 +377,15 @@ public class MyBinarySearchTree<E extends Comparable<E>> implements Iterable<E> 
    }
    
    //Node helper class that stores the actual data, the references to the two children of this item, and its height
-   private class Node {
+   protected class TreeNode {
       
       public E item;
-      public Node left;
-      public Node right;
+      public TreeNode left;
+      public TreeNode right;
       public int height;
       public int children;
       
-      public Node(E item) {
+      public TreeNode(E item) {
          this.item = item;
          height = 0;
          children = 0;
@@ -417,10 +417,10 @@ public class MyBinarySearchTree<E extends Comparable<E>> implements Iterable<E> 
       
       return new Iterator<E>() {
          
-         Stack<Node> items = new Stack<Node>();
+         Stack<TreeNode> items = new Stack<TreeNode>();
          
          {
-            Node current = root;
+            TreeNode current = root;
             while(current != null) {
                items.push(current);
                current = current.left;
@@ -439,9 +439,9 @@ public class MyBinarySearchTree<E extends Comparable<E>> implements Iterable<E> 
             if(!hasNext()) {
                throw new Error("Out of Bounds");
             }
-            Node temp = items.pop();
+            TreeNode temp = items.pop();
             if(temp.right != null) {
-               Node current = temp.right;
+               TreeNode current = temp.right;
                while(current != null) {
                   items.push(current);
                   current = current.left;
