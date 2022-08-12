@@ -1,13 +1,13 @@
 package net.ivolution.graph;
 
-public class ArrayListNode<E extends Comparable<E> & Node<T>, T extends Comparable<T>> extends MyArrayList<E>
+public class NodeArrayList<E extends Comparable<E> & Node<T>, T extends Comparable<T>> extends MyArrayList<E>
 {
    
-   public ArrayListNode() {
+   public NodeArrayList() {
       super();
    }
    
-   public ArrayListNode(int capacity) {
+   public NodeArrayList(int capacity) {
       super(capacity);
    }
    
@@ -21,13 +21,11 @@ public class ArrayListNode<E extends Comparable<E> & Node<T>, T extends Comparab
       }
       for(int br = 0; br < super.size(); br++) {
       comparisons++;
-         if(0 == item.compareTo(list[br].getItem())) {
+         if(0 == item.compareTo(super.get(br).getItem())) {
             return br;
          }
       }
       return -1;
    }
-   
-   
    
 }

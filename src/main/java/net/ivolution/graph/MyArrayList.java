@@ -6,7 +6,7 @@ package net.ivolution.graph;
 
 public class MyArrayList<E extends Comparable<E>> {
    
-   protected E[] list;
+   private E[] list;
    private int capacity;
    private int size;
    public long comparisons;

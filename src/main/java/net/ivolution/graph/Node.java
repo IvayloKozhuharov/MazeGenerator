@@ -2,21 +2,27 @@ package net.ivolution.graph;
 
 import java.util.ArrayList;
 
-public interface Node<E>
+public abstract class Node<E>
 {
    
-   public E getItem();
+   public Node(E item) {
+      if(item == null) {
+         throw new NullPointerException();
+      }
+   }
    
-   public ArrayList<Node<E>> getNeighbors();
+   public abstract E getItem();
    
-   public boolean hasEdge(E a);
+   public abstract ArrayList<Node<E>> getNeighbors();
    
-   public Node<E> getNeighbor(E a);
+   public abstract boolean hasEdge(E a);
    
-   public Node<E> setCurrentTag(int tag);
+   public abstract Node<E> getNeighbor(E a);
    
-   public int currentTag();
+   public abstract Node<E> setCurrentTag(int tag);
+   
+   public abstract int currentTag();
 
-   public int neighborTag(E a);
+   public abstract int neighborTag(E a);
    
 }

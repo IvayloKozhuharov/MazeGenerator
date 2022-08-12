@@ -8,15 +8,15 @@ import java.util.Iterator;
 public class MyGraph <E extends Comparable<E>> implements Iterable<E>, NavigableGraph<E>
 {
    
-   private BSTNode<GraphNode, E> nodes;
+   private NodeBST<GraphNode, E> nodes;
    private int expectedEdges = 16;
    
    public MyGraph() {
-      nodes = new BSTNode<GraphNode, E>(true);
+      nodes = new NodeBST<GraphNode, E>(true);
    }
    
    public MyGraph(int expectedEdges) {
-      nodes = new BSTNode<GraphNode, E>(true);
+      nodes = new NodeBST<GraphNode, E>(true);
       this.expectedEdges = expectedEdges;
    }
    
@@ -66,7 +66,7 @@ public class MyGraph <E extends Comparable<E>> implements Iterable<E>, Navigable
       }
       
       for(int br = 0; br < tempNode.neighbors.size(); br++) {
-         ArrayListNode tempNeighbors = tempNode.neighbors.get(br).neighbors;
+         NodeArrayList tempNeighbors = tempNode.neighbors.get(br).neighbors;
          tempNeighbors.remove(tempNeighbors.indexOf(tempNode));
       }
       
@@ -173,16 +173,17 @@ public class MyGraph <E extends Comparable<E>> implements Iterable<E>, Navigable
    
    
    //Node is a class that holds the value of each node, and a referance to each of its neigbors
-   class GraphNode implements Comparable<GraphNode>, Node<E>{
+   class GraphNode extends Node<E> implements Comparable<GraphNode>{
       
       private E item;
-      private ArrayListNode<GraphNode, E> neighbors;
+      private NodeArrayList<GraphNode, E> neighbors;
       private int tag;
       
       public GraphNode(E item)
       {
+         super(item);
          this.item = item;
-         neighbors = new ArrayListNode<GraphNode, E>(expectedEdges);
+         neighbors = new NodeArrayList<GraphNode, E>(expectedEdges);
          tag = 0;
       }
       
@@ -296,6 +297,6 @@ public class MyGraph <E extends Comparable<E>> implements Iterable<E>, Navigable
       // TODO Auto-generated method stub
       return null;
    }
-
-
+   
+   
 }

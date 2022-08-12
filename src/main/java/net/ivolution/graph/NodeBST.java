@@ -1,13 +1,13 @@
 package net.ivolution.graph;
 
-public class BSTNode<E extends Comparable<E> & Node<T>, T extends Comparable<T>> extends MyBinarySearchTree<E>
+public class NodeBST<E extends Comparable<E> & Node<T>, T extends Comparable<T>> extends MyBinarySearchTree<E>
 {
    
-   public BSTNode() {
+   public NodeBST() {
       super();
    }
    
-   public BSTNode(boolean balance) {
+   public NodeBST(boolean balance) {
       super(balance);
    }
    
@@ -79,7 +79,7 @@ public class BSTNode<E extends Comparable<E> & Node<T>, T extends Comparable<T>>
       if(item != null) {
          return find(item, root);
       }
-      return null;
+      throw new NullPointerException();
    }
    
    private E find(T item, TreeNode subtree) {
