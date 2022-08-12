@@ -289,13 +289,12 @@ public class MyGraph <E extends Comparable<E>> implements Iterable<E>, Navigable
    }
 
 
-
+   
 
    @Override
    public Node<E> getNode(E location)
    {
-      // TODO Auto-generated method stub
-      return null;
+      return nodes.findByItem(location);
    }
    
    
