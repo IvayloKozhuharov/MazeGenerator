@@ -1,6 +1,6 @@
 package net.ivolution.graph;
 
-public class NodeBST<E extends Comparable<E> & Node<T>, T extends Comparable<T>> extends MyBinarySearchTree<E>
+public class NodeBST<E extends Node<T> & Comparable<E>, T extends Comparable<T>> extends MyBinarySearchTree<E>
 {
    
    public NodeBST() {

@@ -1,6 +1,6 @@
 package net.ivolution.graph;
 
-public class NodeArrayList<E extends Comparable<E> & Node<T>, T extends Comparable<T>> extends MyArrayList<E>
+public class NodeArrayList<E extends Node<T> & Comparable<E>, T extends Comparable<T>> extends MyArrayList<E>
 {
    
    public NodeArrayList() {
