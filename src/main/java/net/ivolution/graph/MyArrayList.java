@@ -9,7 +9,7 @@ public class MyArrayList<E extends Comparable<E>> {
    private E[] list;
    private int capacity;
    private int size;
-   private long comparisons;
+   public long comparisons;
    
    public MyArrayList() {
       capacity = 16;

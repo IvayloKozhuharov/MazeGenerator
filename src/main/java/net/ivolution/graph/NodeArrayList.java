@@ -1,0 +1,31 @@
+package net.ivolution.graph;
+
+public class NodeArrayList<E extends Node<T> & Comparable<E>, T extends Comparable<T>> extends MyArrayList<E>
+{
+   
+   public NodeArrayList() {
+      super();
+   }
+   
+   public NodeArrayList(int capacity) {
+      super(capacity);
+   }
+   
+   public boolean containsByItem(T item) {
+      return (indexOfItem(item) != -1);
+   }
+   
+   public int indexOfItem(T item) {
+      if(item == null) {
+         throw new NullPointerException("The item given was a NULL!");
+      }
+      for(int br = 0; br < super.size(); br++) {
+      comparisons++;
+         if(0 == item.compareTo(super.get(br).getItem())) {
+            return br;
+         }
+      }
+      return -1;
+   }
+   
+}
