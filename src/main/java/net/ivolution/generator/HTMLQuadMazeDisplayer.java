@@ -6,20 +6,21 @@ import java.io.IOException;
 
 import net.ivolution.graph.MyBinarySearchTree;
 import net.ivolution.graph.MyGraph;
-import net.ivolution.graph.Node;
 
 public class HTMLQuadMazeDisplayer
 {
    
    private int width, height;
    private MyGraph<Integer> mazeframe;
-   private MyBinarySearchTree<Path> corridors;
+   private MyBinarySearchTree<Path<Integer>> corridors;
+   private QuadMazeframeManager gen;
    
-   public HTMLQuadMazeDisplayer(int width, int height, MyGraph<Integer> mazeframe, MyBinarySearchTree<Path> corridors) {
+   public HTMLQuadMazeDisplayer(int width, int height, QuadMazeframeManager gen) {
       this.width = width;
       this.height = height;
-      this.mazeframe = mazeframe;
-      this.corridors = corridors;
+      this.mazeframe = gen.getMazeframe();
+      this.corridors = gen.getCorridors();
+      this.gen = gen;
    }
    
    public void setWidth(int nWidth) {
@@ -53,10 +54,10 @@ public class HTMLQuadMazeDisplayer
                
                writer.append("\t<td style=\"text-align: center; border-collapse: collapse; ");
                
-               boolean[] walls = position(br0, width, height);
+               boolean[] walls = gen.position(br0);
                wallDirections.append("[");
                if(walls[0]) {
-                  if(corridors.find(new Path(br0, br0-width)) == null) {
+                  if(corridors.find(new Path<Integer>(mazeframe.getNode(br0), mazeframe.getNode(br0-width))) == null) {
                      writer.append("border-top: 4px solid black; ");
                      wallDirections.append("1, ");
                   }
@@ -68,7 +69,7 @@ public class HTMLQuadMazeDisplayer
                   wallDirections.append("1, ");
                }
                if(walls[1]) {
-                  if(corridors.find(new Path(br0, br0+1)) == null) {
+                  if(corridors.find(new Path<Integer>(mazeframe.getNode(br0), mazeframe.getNode(br0+1))) == null) {
                      writer.append("border-right: 4px solid black; ");
                      wallDirections.append("1, ");
                   }
@@ -80,7 +81,7 @@ public class HTMLQuadMazeDisplayer
                   wallDirections.append("1, ");
                }
                if(walls[2]) {
-                  if(corridors.find(new Path(br0, br0+width)) == null) {
+                  if(corridors.find(new Path<Integer>(mazeframe.getNode(br0), mazeframe.getNode(br0+width))) == null) {
                      writer.append("border-bottom: 4px solid black; ");
                      wallDirections.append("1, ");
                   }
@@ -92,7 +93,7 @@ public class HTMLQuadMazeDisplayer
                   wallDirections.append("1, ");
                }
                if(walls[3]) {
-                  if(corridors.find(new Path(br0, br0-1)) == null) {
+                  if(corridors.find(new Path<Integer>(mazeframe.getNode(br0), mazeframe.getNode(br0-1))) == null) {
                      writer.append("border-left: 4px solid black; ");
                      wallDirections.append("1]");
                   }
@@ -105,8 +106,8 @@ public class HTMLQuadMazeDisplayer
                }
                
                writer.append("\">" + "<div style=\"height: 20px; width: 20px;\" id=\"[" + (br+1) + "," + (br0-(br*width)) + "]\" data=\"" + wallDirections.toString() + "\">");
-               Node<Integer> tempNode = mazeframe.getNode(br0);
-               writer.append("" + tempNode.currentTag());
+//               Node<Integer> tempNode = mazeframe.getNode(br0);
+//               writer.append("" + tempNode.currentTag());
                
                writer.append("</div>" + "</td>\n");
                wallDirections.delete(0, wallDirections.length());
@@ -183,30 +184,4 @@ public class HTMLQuadMazeDisplayer
       output.append("</script>\n\n");
    }
 
-   
-   private boolean[] position(int num, int width, int height) {
-      
-      boolean[] connections = {true, true, true, true};
-      
-      if(num <= width) {
-         connections[0] = false;
-      }
-      
-      if(num % width == 1) {
-         connections[3] = false;
-      }
-      
-      if(num % width == 0) {
-         connections[1] = false;
-      }
-      
-      if(num > ((height - 1) * width)) {
-         connections[2] = false;
-      }
-      
-      return connections;
-      
-   }
-   
-   
 }

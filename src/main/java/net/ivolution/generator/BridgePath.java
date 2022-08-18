@@ -1,25 +1,27 @@
 package net.ivolution.generator;
 
-class BridgePath implements Comparable<BridgePath>{
+import net.ivolution.graph.Node;
+
+class BridgePath<T extends Comparable<T>> implements Comparable<BridgePath<T>>{
    public int ID;
-   public Integer a;
-   public Integer b;
+   public Node<T> a;
+   public Node<T> b;
    
-   public BridgePath(Integer a, Integer aID, Integer b, Integer bID) {
-      if(aID > bID) {
-         ID = bID*10000 + aID;
+   public BridgePath(Node<T> a, Node<T> b) {
+      if(a.currentTag() > b.currentTag()) {
+         ID = b.currentTag()*10000 + a.currentTag();
          this.a = b;
          this.b = a;
       }
       else {
-         ID = aID*10000 + bID;
+         ID = a.currentTag()*10000 + b.currentTag();
          this.a = a;
          this.b = b;
       }
    }
    
    @Override
-   public int compareTo(BridgePath o)
+   public int compareTo(BridgePath<T> o)
    {
       return Integer.compare(ID, o.ID);
    }
@@ -29,8 +31,8 @@ class BridgePath implements Comparable<BridgePath>{
       return "(" + a + ", " + b + "):" + ID;
    }
    
-   public Path convertToPath() {
-      return new Path(a, b);
+   public Path<T> convertToPath() {
+      return new Path<T>(a, b);
    }
    
    @Override
@@ -38,7 +40,7 @@ class BridgePath implements Comparable<BridgePath>{
       if(!(o instanceof BridgePath)) {
          return false;
       }
-      return ((BridgePath) o).ID == this.ID;
+      return ((BridgePath<T>) o).ID == this.ID;
    }
    
 }

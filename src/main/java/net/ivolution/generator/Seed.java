@@ -1,13 +1,12 @@
 package net.ivolution.generator;
 
 import java.util.ArrayList;
-import java.util.Random;
 
-public interface Seed
+public interface Seed<E extends Comparable<E>>
 {
    
-   public boolean step(Random RNGesus);
+   public boolean step();
    
-   public ArrayList<BridgePath> getBorderPaths();
+   public ArrayList<BridgePath<E>> getBorderPaths();
    
 }

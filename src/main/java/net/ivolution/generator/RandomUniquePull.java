@@ -7,12 +7,14 @@ import java.util.Random;
 public class RandomUniquePull<E> implements Iterator<E>
 {
    
-   private ArrayList<E> holder;
+   private E[] holder;
+   private int floor;
    private Random RNGesus;
    
    public RandomUniquePull(ArrayList<E> input){
       
-      holder = (ArrayList<E>) input.clone();
+      holder = (E[]) input.toArray();
+      floor = 0;
       RNGesus = new Random();
       
    }
@@ -20,13 +22,18 @@ public class RandomUniquePull<E> implements Iterator<E>
    @Override
    public boolean hasNext()
    {
-      return (!holder.isEmpty());
+      return floor < holder.length;
    }
 
    @Override
    public E next()
    {
-      return holder.remove(RNGesus.nextInt(holder.size()));
+      int rand = RNGesus.nextInt(holder.length - floor);
+      E temp = holder[rand];
+      holder[rand] = holder[floor];
+      holder[floor] = temp;
+      floor++;
+      return temp;
    }
    
    

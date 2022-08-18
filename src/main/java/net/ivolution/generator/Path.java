@@ -1,11 +1,13 @@
 package net.ivolution.generator;
 
-class Path implements Comparable<Path>{
-   public Integer a;
-   public Integer b;
+import net.ivolution.graph.Node;
+
+class Path<T extends Comparable<T>> implements Comparable<Path<T>>{
+   public Node<T> a;
+   public Node<T> b;
    
-   public Path(Integer a, Integer b) {
-      if(a > b) {
+   public Path(Node<T> a, Node<T> b) {
+      if(a.compareTo(b) < 0) {
          this.a = b;
          this.b = a;
       }
@@ -16,7 +18,7 @@ class Path implements Comparable<Path>{
    }
    
    @Override
-   public int compareTo(Path o)
+   public int compareTo(Path<T> o)
    {
       int comp = a.compareTo(o.a);
       if(comp == 0) {

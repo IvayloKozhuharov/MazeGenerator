@@ -2,7 +2,7 @@ package net.ivolution.graph;
 
 import java.util.ArrayList;
 
-public abstract class Node<E>
+public abstract class Node<E extends Comparable<E>> implements Comparable<Node<E>>
 {
    
    public Node(E item) {
@@ -24,5 +24,11 @@ public abstract class Node<E>
    public abstract int currentTag();
 
    public abstract int neighborTag(E a);
+   
+   @Override
+   public int compareTo(Node<E> o)
+   {
+      return this.getItem().compareTo(o.getItem());
+   }
    
 }

@@ -1,6 +1,6 @@
 package net.ivolution.graph;
 
-public class NodeBST<E extends Node<T> & Comparable<E>, T extends Comparable<T>> extends MyBinarySearchTree<E>
+public class NodeBST<T extends Comparable<T>> extends MyBinarySearchTree<Node<T>>
 {
    
    public NodeBST() {
@@ -61,7 +61,7 @@ public class NodeBST<E extends Node<T> & Comparable<E>, T extends Comparable<T>>
    private TreeNode remove2(T item, TreeNode subtree, TreeNode target) {
 //      System.out.println("Looking at Node: " + subtree);
       if(subtree.left == null) {
-         E temp = (E) target.item;
+         Node<T> temp = target.item;
          target.item = subtree.item;
          subtree.item = temp;
          
@@ -75,14 +75,14 @@ public class NodeBST<E extends Node<T> & Comparable<E>, T extends Comparable<T>>
    }
    
    
-   public E findByItem(T item) {
+   public Node<T> findByItem(T item) {
       if(item != null) {
          return find(item, root);
       }
       throw new NullPointerException();
    }
    
-   private E find(T item, TreeNode subtree) {
+   private Node<T> find(T item, TreeNode subtree) {
       if(subtree == null) {
          comparisons++;
          return null;
@@ -98,7 +98,7 @@ public class NodeBST<E extends Node<T> & Comparable<E>, T extends Comparable<T>>
          return find(item, subtree.left);
       }
       else {
-         return (E) subtree.item;
+         return subtree.item;
       }
       
    }

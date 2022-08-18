@@ -9,16 +9,16 @@ import net.ivolution.graph.MyBinarySearchTree;
 public class SeedStitcher
 {
    
-   private ArrayList<Seed> seeds;
-   private ArrayList<BridgePath> candidates;
-   private MyBinarySearchTree<Path> corridors;
+   private ArrayList<Seed<Integer>> seeds;
+   private ArrayList<BridgePath<Integer>> candidates;
+   private MyBinarySearchTree<Path<Integer>> corridors;
    private int numOfStitches;
    private Random RNGesus;
    
-   public SeedStitcher(ArrayList<Seed> seeds, MyBinarySearchTree<Path> corridors, int numOfStitches) {
+   public SeedStitcher(ArrayList<Seed<Integer>> seeds, MyBinarySearchTree<Path<Integer>> corridors, int numOfStitches) {
       this.seeds = seeds;
       this.corridors = corridors;
-      candidates = new ArrayList<BridgePath>();
+      candidates = new ArrayList<BridgePath<Integer>>();
       this.numOfStitches = numOfStitches;
       RNGesus = new Random();
    }
@@ -33,23 +33,23 @@ public class SeedStitcher
          return;
       }
       
-      candidates.sort(new Comparator<BridgePath>()
+      candidates.sort(new Comparator<BridgePath<Integer>>()
       {
          
          @Override
-         public int compare(BridgePath o1, BridgePath o2)
+         public int compare(BridgePath<Integer> o1, BridgePath<Integer> o2)
          {
             return o1.compareTo(o2);
          }
       });
       
       int IDstart = 0;
-      System.out.println("\nBorders size: " + candidates.size());
+//      System.out.println("\nBorders size: " + candidates.size());
       for(int br = 1; br < candidates.size(); br++) {
          if(!candidates.get(br).equals(candidates.get(br-1)) || !(br+1 < candidates.size())) {
             for(int br0 = 0; br0 < numOfStitches; br0++) {
                int temp = RNGesus.nextInt(br-IDstart);
-               System.out.println("\tIndex: " + (IDstart + temp) + "\tPointing at element: " + candidates.get(IDstart + temp));
+//               System.out.println("\tIndex: " + (IDstart + temp) + "\tPointing at element: " + candidates.get(IDstart + temp));
                corridors.add(candidates.get(IDstart + temp).convertToPath());
             }
             IDstart = br;
@@ -58,17 +58,17 @@ public class SeedStitcher
       
    }
    
-   private void pickCandidates(Seed seed) {
-      ArrayList<BridgePath> borders = seed.getBorderPaths();
+   private void pickCandidates(Seed<Integer> seed) {
+      ArrayList<BridgePath<Integer>> borders = seed.getBorderPaths();
       if(borders.isEmpty()) {
          return;
       }
       
-      borders.sort(new Comparator<BridgePath>()
+      borders.sort(new Comparator<BridgePath<Integer>>()
       {
 
          @Override
-         public int compare(BridgePath o1, BridgePath o2)
+         public int compare(BridgePath<Integer> o1, BridgePath<Integer> o2)
          {
             return o1.compareTo(o2);
          }
