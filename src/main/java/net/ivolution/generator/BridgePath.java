@@ -8,13 +8,13 @@ class BridgePath<T extends Comparable<T>> implements Comparable<BridgePath<T>>{
    public Node<T> b;
    
    public BridgePath(Node<T> a, Node<T> b) {
-      if(a.currentTag() > b.currentTag()) {
-         ID = b.currentTag()*10000 + a.currentTag();
+      if(Math.abs(a.currentTag()) > Math.abs(b.currentTag())) {
+         ID = Math.abs(b.currentTag())*10000 + Math.abs(a.currentTag());
          this.a = b;
          this.b = a;
       }
       else {
-         ID = a.currentTag()*10000 + b.currentTag();
+         ID = Math.abs(a.currentTag())*10000 + Math.abs(b.currentTag());
          this.a = a;
          this.b = b;
       }

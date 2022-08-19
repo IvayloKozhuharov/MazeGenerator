@@ -44,12 +44,12 @@ public class SeedStitcher
       });
       
       int IDstart = 0;
-//      System.out.println("\nBorders size: " + candidates.size());
+      System.out.println("\nBorders size: " + candidates.size());
       for(int br = 1; br < candidates.size(); br++) {
          if(!candidates.get(br).equals(candidates.get(br-1)) || !(br+1 < candidates.size())) {
             for(int br0 = 0; br0 < numOfStitches; br0++) {
                int temp = RNGesus.nextInt(br-IDstart);
-//               System.out.println("\tIndex: " + (IDstart + temp) + "\tPointing at element: " + candidates.get(IDstart + temp));
+               System.out.println("\tIndex: " + (IDstart + temp) + "\tPointing at element: " + candidates.get(IDstart + temp));
                corridors.add(candidates.get(IDstart + temp).convertToPath());
             }
             IDstart = br;
