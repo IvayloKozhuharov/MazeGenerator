@@ -27,7 +27,7 @@ public class LimitedBredthFirstSeed implements Seed<Integer>{
       this.spreadLimit = spreadLimit;
       currentHeads = new ArrayDeque<Node<Integer>>();
       mazeRef = mazeframe;
-//      System.out.println("Mazeframe index: " + start + ", value: " + mazeRef.getNode(start));
+//      System.out.println("Mazeframe index: " + start + ", value: " + start);
       currentHeads.add(start);
       currentHeads.peek().setCurrentTag(ID);
       backlog = new ArrayDeque<Node<Integer>>();

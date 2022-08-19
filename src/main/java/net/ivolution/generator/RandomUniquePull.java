@@ -29,8 +29,8 @@ public class RandomUniquePull<E> implements Iterator<E>
    public E next()
    {
       int rand = RNGesus.nextInt(holder.length - floor);
-      E temp = holder[rand];
-      holder[rand] = holder[floor];
+      E temp = holder[floor + rand];
+      holder[floor + rand] = holder[floor];
       holder[floor] = temp;
       floor++;
       return temp;

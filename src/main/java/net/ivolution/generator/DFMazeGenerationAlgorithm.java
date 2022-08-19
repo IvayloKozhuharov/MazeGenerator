@@ -30,7 +30,7 @@ public class DFMazeGenerationAlgorithm
 //      }
 //   }
    
-   public static ArrayList<Seed<Integer>> multiBredthFirstSearch(int width, int height, MyGraph<Integer> mazeframe, MyBinarySearchTree<Path<Integer>> corridors, int seedStitches) {
+   public static ArrayList<Seed<Integer>> multiBredthFirstSearch(int width, int height, MyGraph<Integer> mazeframe, MyBinarySearchTree<Path<Integer>> corridors, int seedStitches, QuadMazeframeManager gen) {
       
       Deque<Seed<Integer>> seeds = new ArrayDeque<Seed<Integer>>();
       ArrayList<Seed<Integer>> seedsOut = new ArrayList<Seed<Integer>>();
@@ -51,6 +51,8 @@ public class DFMazeGenerationAlgorithm
          else {
             seedsOut.add(temp);
          }
+//         System.out.println("\n\n");
+//         gen.printMaze();
       }
       
       SeedStitcher stitcher = new SeedStitcher(seedsOut, corridors, seedStitches);
@@ -65,8 +67,8 @@ public class DFMazeGenerationAlgorithm
       
       new Timer();
       
-      int width = 100;
-      int height = 100;
+      int width = 25;
+      int height = 25;
       
       QuadMazeframeManager gen = new QuadMazeframeManager(width, height);
       
@@ -75,7 +77,7 @@ public class DFMazeGenerationAlgorithm
       MyBinarySearchTree<Path<Integer>> corridors = gen.getCorridors();
       
 //      depthFirstSearch(1, mazeframe, corridors);
-      multiBredthFirstSearch(width, height, mazeframe, corridors, 1);
+      multiBredthFirstSearch(width, height, mazeframe, corridors, 1, gen);
       
       Timer.print("\nTime to generate maze: ");
       
