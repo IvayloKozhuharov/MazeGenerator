@@ -7,7 +7,7 @@ import net.ivolution.graph.MyBinarySearchTree;
 import net.ivolution.graph.MyGraph;
 import net.ivolution.graph.Node;
 
-public class QuadMazeframeManager
+public class QuadMazeContainer
 {
    
    private static final char BLOCK = '+';
@@ -18,7 +18,7 @@ public class QuadMazeframeManager
    private MyBinarySearchTree<Path<Integer>> corridors;
 
    
-   public QuadMazeframeManager(int width, int height) {
+   public QuadMazeContainer(int width, int height) {
       this.width = width;
       this.height = height;
       totalSize = width * height;
@@ -126,5 +126,18 @@ public class QuadMazeframeManager
       
    }
 
+   public int getWidth()
+   {
+      return width;
+   }
+
+   public int getHeight()
+   {
+      return height;
+   }
+   
+   public int getTotal() {
+      return width*height;
+   }
    
 }

@@ -5,9 +5,6 @@ import java.util.ArrayList;
 import java.util.Deque;
 import java.util.Random;
 
-import net.ivolution.graph.MyBinarySearchTree;
-import net.ivolution.graph.MyGraph;
-
 public class DFMazeGenerationAlgorithm
 {
    
@@ -30,15 +27,15 @@ public class DFMazeGenerationAlgorithm
 //      }
 //   }
    
-   public static ArrayList<Seed<Integer>> multiBredthFirstSearch(int width, int height, MyGraph<Integer> mazeframe, MyBinarySearchTree<Path<Integer>> corridors, int seedStitches, QuadMazeframeManager gen) {
+   public static ArrayList<Seed<Integer>> multiBredthFirstSearch(int seedStitches, QuadMazeContainer gen) {
       
       Deque<Seed<Integer>> seeds = new ArrayDeque<Seed<Integer>>();
       ArrayList<Seed<Integer>> seedsOut = new ArrayList<Seed<Integer>>();
       
-      for(int br = 0; br < ((width*height)/200 + 1); br++) {
+      for(int br = 0; br < ((gen.getTotal())/200 + 1); br++) {
          
-         Integer temp = RNGesus.nextInt(width*height) + 1;
-         seeds.add(new LimitedBredthFirstSeed(5, mazeframe.getNode(temp), mazeframe, corridors));
+         Integer temp = RNGesus.nextInt(gen.getTotal()) + 1;
+         seeds.add(new LimitedBredthFirstSeed(5, gen.getMazeframe().getNode(temp), gen.getMazeframe(), gen.getCorridors()));
 //         System.out.println("Seed at: " + ((temp/width) + 1) + "," + ((temp%width)));
          
       }
@@ -55,7 +52,7 @@ public class DFMazeGenerationAlgorithm
 //         gen.printMaze();
       }
       
-      SeedStitcher stitcher = new SeedStitcher(seedsOut, corridors, seedStitches);
+      SeedStitcher stitcher = new SeedStitcher(seedsOut, gen.getCorridors(), seedStitches);
       stitcher.stitch();
       
       return seedsOut;
@@ -70,18 +67,15 @@ public class DFMazeGenerationAlgorithm
       int width = 25;
       int height = 25;
       
-      QuadMazeframeManager gen = new QuadMazeframeManager(width, height);
-      
-      MyGraph<Integer> mazeframe = gen.generateMazeframe();
-      
-      MyBinarySearchTree<Path<Integer>> corridors = gen.getCorridors();
+      QuadMazeContainer gen = new QuadMazeContainer(width, height);
+      gen.generateMazeframe();
       
 //      depthFirstSearch(1, mazeframe, corridors);
-      multiBredthFirstSearch(width, height, mazeframe, corridors, 1, gen);
+      multiBredthFirstSearch(1, gen);
       
       Timer.print("\nTime to generate maze: ");
       
-      HTMLQuadMazeDisplayer mazeHTML = new HTMLQuadMazeDisplayer(width, height, gen);
+      HTMLQuadMazeRenderer mazeHTML = new HTMLQuadMazeRenderer(gen);
       mazeHTML.HTMLMazeGenerator();
       
       Timer.print("\nTime to generate the HTML file: ");

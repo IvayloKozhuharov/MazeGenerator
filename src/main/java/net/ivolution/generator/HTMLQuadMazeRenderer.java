@@ -8,17 +8,17 @@ import net.ivolution.graph.MyBinarySearchTree;
 import net.ivolution.graph.MyGraph;
 import net.ivolution.graph.Node;
 
-public class HTMLQuadMazeDisplayer
+public class HTMLQuadMazeRenderer
 {
    
    private int width, height;
    private MyGraph<Integer> mazeframe;
    private MyBinarySearchTree<Path<Integer>> corridors;
-   private QuadMazeframeManager gen;
+   private QuadMazeContainer gen;
    
-   public HTMLQuadMazeDisplayer(int width, int height, QuadMazeframeManager gen) {
-      this.width = width;
-      this.height = height;
+   public HTMLQuadMazeRenderer(QuadMazeContainer gen) {
+      width = gen.getWidth();
+      height = gen.getHeight();
       this.mazeframe = gen.getMazeframe();
       this.corridors = gen.getCorridors();
       this.gen = gen;
@@ -107,8 +107,8 @@ public class HTMLQuadMazeDisplayer
                }
                
                writer.append("\">" + "<div style=\"height: 20px; width: 20px;\" id=\"[" + (br+1) + "," + (br0-(br*width)) + "]\" data=\"" + wallDirections.toString() + "\">");
-               Node<Integer> tempNode = mazeframe.getNode(br0);
-               writer.append("" + tempNode.currentTag());
+//               Node<Integer> tempNode = mazeframe.getNode(br0);
+//               writer.append("" + tempNode.currentTag());
                
                writer.append("</div>" + "</td>\n");
                wallDirections.delete(0, wallDirections.length());
