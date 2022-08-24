@@ -54,6 +54,7 @@
 		            <manifest>
 		                <addClasspath>true</addClasspath>
 		                <classpathPrefix>libs/</classpathPrefix>
+			            <mainClass>net.ivolution.generator.DFMazeGenerationAlgorithm</mainClass>
 		            </manifest>
 		        </archive>
 		    </configuration>
