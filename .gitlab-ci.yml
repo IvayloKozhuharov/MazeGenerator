@@ -20,8 +20,9 @@ image: rvancea/maven-chrome-jdk8:latest
 
 stages:          # List of stages for jobs, and their order of execution
   - test
+  - build
 
-java:
+junit-tests:
   stage: test
   script:
     - mvn install
@@ -31,3 +32,12 @@ java:
       junit:
         - target/surefire-reports/TEST-*.xml
         - target/failsafe-reports/TEST-*.xml
+
+commit-to-PackageRepository:
+  stage: build
+  image: maven:3.6-jdk-11
+  script:
+    - 'mvn deploy -s ci_settings.xml'
+  only:
+    - main
+
