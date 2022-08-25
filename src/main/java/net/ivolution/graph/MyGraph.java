@@ -8,15 +8,15 @@ import java.util.Iterator;
 public class MyGraph <E extends Comparable<E>> implements Iterable<E>, NavigableGraph<E>
 {
    
-   private NodeBST<GraphNode, E> nodes;
+   private NodeBST<E> nodes;
    private int expectedEdges = 16;
    
    public MyGraph() {
-      nodes = new NodeBST<GraphNode, E>(true);
+      nodes = new NodeBST<E>(true);
    }
    
    public MyGraph(int expectedEdges) {
-      nodes = new NodeBST<GraphNode, E>(true);
+      nodes = new NodeBST<E>(true);
       this.expectedEdges = expectedEdges;
    }
    
@@ -47,11 +47,11 @@ public class MyGraph <E extends Comparable<E>> implements Iterable<E>, Navigable
       if(node == null) {
          return null;
       }
-      GraphNode tempNode = nodes.findByItem(node);
+      Node<E> tempNode = nodes.findByItem(node);
       if(tempNode == null) {
          return null;
       }
-      return tempNode.item;
+      return tempNode.getItem();
    }
    
    public E removeNode(E node) {
@@ -59,20 +59,19 @@ public class MyGraph <E extends Comparable<E>> implements Iterable<E>, Navigable
          return null;
       }
       
-      GraphNode tempNode = nodes.findByItem(node);
+      GraphNode tempNode = (GraphNode) nodes.findByItem(node);
       
       if(tempNode == null) {
          return null;
       }
       
-      for(int br = 0; br < tempNode.neighbors.size(); br++) {
-         NodeArrayList tempNeighbors = tempNode.neighbors.get(br).neighbors;
-         tempNeighbors.remove(tempNeighbors.indexOf(tempNode));
+      for(Node<E> tempNeighbor : tempNode.getNeighbors()) {
+         ((GraphNode) tempNeighbor).removeNeighbor(tempNode);
       }
       
       nodes.remove(tempNode);
       
-      return tempNode.item;
+      return tempNode.getItem();
       
    }
    
@@ -89,15 +88,15 @@ public class MyGraph <E extends Comparable<E>> implements Iterable<E>, Navigable
          if(a == null || b == null) {
             throw new NullPointerException();
          }
-         tempA = nodes.findByItem(a);
-         tempB = nodes.findByItem(b);
+         tempA = (GraphNode) nodes.findByItem(a);
+         tempB = (GraphNode) nodes.findByItem(b);
          if(tempA == null || tempB == null) {
             throw new NullPointerException();
          }
       }
       
       public boolean exists() {
-         return tempA.neighbors.contains(tempB);
+         return (tempA.getNeighbor(tempB.getItem()) != null);
       }
       
       public void connect() {
@@ -153,16 +152,16 @@ public class MyGraph <E extends Comparable<E>> implements Iterable<E>, Navigable
    
    
    public void setAllTags(int tag) {
-      Iterator<GraphNode> itr = nodes.iterator();
+      Iterator<Node<E>> itr = nodes.iterator();
       
       while(itr.hasNext()) {
-         itr.next().tag = tag;
+         itr.next().setCurrentTag(tag);
       }
    }
    
    
    public E getRandom() {
-      return nodes.getRandom().item;
+      return nodes.getRandom().getItem();
    }
    
    
@@ -173,24 +172,18 @@ public class MyGraph <E extends Comparable<E>> implements Iterable<E>, Navigable
    
    
    //Node is a class that holds the value of each node, and a referance to each of its neigbors
-   class GraphNode extends Node<E> implements Comparable<GraphNode>{
+   class GraphNode extends Node<E>{
       
       private E item;
-      private NodeArrayList<GraphNode, E> neighbors;
+      private NodeArrayList<E> neighbors;
       private int tag;
       
       public GraphNode(E item)
       {
          super(item);
          this.item = item;
-         neighbors = new NodeArrayList<GraphNode, E>(expectedEdges);
+         neighbors = new NodeArrayList<E>(expectedEdges);
          tag = 0;
-      }
-      
-      @Override
-      public int compareTo(GraphNode o)
-      {
-         return item.compareTo(o.item);
       }
       
       @Override
@@ -198,7 +191,7 @@ public class MyGraph <E extends Comparable<E>> implements Iterable<E>, Navigable
          StringBuilder output = new StringBuilder();
          output.append(item).append(" : [");
          for(int br = 0; br < neighbors.size(); br++) {
-            output.append(neighbors.get(br).item);
+            output.append(neighbors.get(br).getItem());
             if(br < neighbors.size()-1) {
                output.append(", ");
             }
@@ -233,8 +226,8 @@ public class MyGraph <E extends Comparable<E>> implements Iterable<E>, Navigable
       public Node<E> getNeighbor(E a)
       {
          for(int br = 0; br < neighbors.size(); br++) {
-            GraphNode tempNode = neighbors.get(br);
-            if(a.equals(tempNode.item)) {
+            Node<E> tempNode = neighbors.get(br);
+            if(a.equals(tempNode.getItem())) {
                return tempNode;
             }
          }
@@ -259,6 +252,11 @@ public class MyGraph <E extends Comparable<E>> implements Iterable<E>, Navigable
       {
          return getNeighbor(a).currentTag();
       }
+
+      public Node<E> removeNeighbor(Node<E> neighbor)
+      {
+         return neighbors.remove(neighbors.indexOf(neighbor));
+      }
       
    }
    
@@ -270,7 +268,7 @@ public class MyGraph <E extends Comparable<E>> implements Iterable<E>, Navigable
       
       return new Iterator<E>() {
          
-         Iterator<GraphNode> itr = nodes.iterator();
+         Iterator<Node<E>> itr = nodes.iterator();
          
          @Override
          public boolean hasNext()
@@ -281,7 +279,7 @@ public class MyGraph <E extends Comparable<E>> implements Iterable<E>, Navigable
          @Override
          public E next()
          {
-            return itr.next().item;
+            return itr.next().getItem();
          }
          
       };
@@ -289,13 +287,12 @@ public class MyGraph <E extends Comparable<E>> implements Iterable<E>, Navigable
    }
 
 
-
+   
 
    @Override
    public Node<E> getNode(E location)
    {
-      // TODO Auto-generated method stub
-      return null;
+      return nodes.findByItem(location);
    }
    
    
