@@ -32,11 +32,11 @@ public class HTMLQuadMazeRenderer
       height = nHeight;
    }
    
-   public void HTMLMazeGenerator() {
+   public void HTMLMazeGenerator(String location) {
       
       try
       {
-         File htmlMazeOut = new File("maze.html");
+         File htmlMazeOut = new File(location);
          htmlMazeOut.delete();
          htmlMazeOut.createNewFile();
          FileWriter writer = new FileWriter(htmlMazeOut);
@@ -135,6 +135,10 @@ public class HTMLQuadMazeRenderer
          e.printStackTrace();
       }
       
+   }
+   
+   public void HTMLMazeGenerator() {
+      HTMLMazeGenerator("maze.html");
    }
    
    private void writeScript(FileWriter output) throws IOException {
